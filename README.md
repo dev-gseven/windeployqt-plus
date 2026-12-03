@@ -7,4 +7,4 @@ First, you need to use the Oficial `windeployqt`, after this you can use this to
 Example of usage:  
 `windeployqt-plus.exe YourAppName.exe`
 
-The tool will copy the missing dependencies so you Application will work in any Windows system.
+The tool will copy the missing dependencies so your Application will work in any Windows system.
