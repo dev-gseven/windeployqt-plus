@@ -7,12 +7,8 @@
 
 std::string fixPath(std::string path) {
     // /c/... -> C:/...
-    #ifdef _WIN32
     std::replace(path.begin(), path.end(), '/', '\\');
     if (path.size() > 2 && path[0] == '\\' && std::isalpha(path[1]) && path[2] == '\\') {
-    #else
-    if (path.size() > 2 && path[0] == '/' && std::isalpha(path[1]) && path[2] == '/') {
-    #endif
         path[0] = std::toupper(path[1]);
         path[1] = ':';
     }
@@ -21,8 +17,6 @@ std::string fixPath(std::string path) {
     if (path.rfind("\\ucrt64\\", 0) == 0) {
         path = "C:\\msys64" + path;
     }
-
-
     return path;
 }
 
@@ -66,7 +60,6 @@ std::vector<std::string> readDepsFile(const std::string& file) {
 
         paths.push_back(path);
     }
-
     return paths;
 }
 
@@ -95,8 +88,6 @@ void copyFromFile(int argc, char * argv[]) {
 }
 
 void doLdd(int argc, char * argv[]){
-    
-
     std::filesystem::path exePath(argv[1]);
     std::filesystem::path depsFile =
     exePath.parent_path() / "deps.txt";
